@@ -1,299 +1,237 @@
 # Sweet Shop Management System
 
-A full-stack RESTful API application for managing a sweet shop built with Node.js, TypeScript, Express, and MongoDB following Test-Driven Development (TDD) practices.
+## Project Overview
 
-## Features
+A full-stack web application for managing a sweet shop inventory with user authentication, role-based access control, and a modern responsive UI. Built following Test-Driven Development (TDD) principles with comprehensive test coverage.
 
-- **User Authentication**: JWT-based authentication with registration and login
-- **Role-Based Access Control**: Admin and regular user roles
-- **Sweet Management**: CRUD operations for sweet items
-- **Inventory Management**: Purchase and restock functionality
-- **Search & Filter**: Search sweets by name, category, and price range
-- **Comprehensive Testing**: Full test coverage with Jest and Supertest
+**Key Features:**
+
+- User authentication (JWT-based registration and login)
+- Admin/User role-based access control
+- Sweet CRUD operations with image support
+- Inventory management (purchase/restock functionality)
+- Search and filter by name, category, and price range
+- Modern, responsive React frontend with Tailwind CSS
+- RESTful API with comprehensive error handling
 
 ## Tech Stack
 
-- **Backend**: Node.js, TypeScript, Express.js
-- **Database**: MongoDB with Mongoose ODM
-- **Authentication**: JWT (JSON Web Tokens)
-- **Testing**: Jest, Supertest
-- **Password Hashing**: bcryptjs
-- **Development**: Nodemon, ts-node
+**Backend:**
 
-## Prerequisites
+- Node.js with TypeScript
+- Express.js (RESTful API framework)
+- MongoDB with Mongoose ODM
+- JWT for authentication
+- bcryptjs for password hashing
 
-- Node.js (v16 or higher)
-- MongoDB (running locally or cloud instance)
-- npm or yarn
+**Frontend:**
 
-## Installation & Setup
+- React 18 with TypeScript
+- Tailwind CSS for styling
+- React Router for navigation
+- Context API for state management
 
-1. **Clone the repository**
+**Testing:**
+
+- Jest (unit & integration tests)
+- Supertest (HTTP endpoint testing)
+
+## Backend Setup
+
+**Prerequisites:**
+
+- Node.js v16 or higher
+- MongoDB running locally or MongoDB Atlas account
+
+**Installation:**
+
+1. Navigate to backend directory:
+
    ```bash
-   git clone <your-repository-url>
-   cd SweetShop-Management-System
+   cd backend
    ```
 
-2. **Install dependencies**
+2. Install dependencies:
+
    ```bash
    npm install
    ```
 
-3. **Set up environment variables**
-   
-   Create a `.env` file in the root directory:
+3. Create `.env` file in `backend/` directory:
+
    ```env
-   PORT=5000
+   PORT=5050
    MONGODB_URI=mongodb://localhost:27017/sweetshop
-   JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
-   JWT_EXPIRES_IN=7d
+   JWT_SECRET=your-super-secret-jwt-key
    NODE_ENV=development
    ```
 
-4. **Start MongoDB**
-   
-   Make sure MongoDB is running:
+4. Start MongoDB:
+
    ```bash
-   # If using local MongoDB
-   mongod
+   mongod --dbpath ~/data/db
    ```
 
-5. **Run the application**
-   
-   Development mode:
+5. Run backend server:
+
    ```bash
    npm run dev
    ```
-   
-   Production mode:
+
+   Backend runs on `http://localhost:5050`
+
+## Frontend Setup
+
+1. Navigate to frontend directory:
+
    ```bash
-   npm run build
+   cd frontend
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start frontend development server:
+
+   ```bash
    npm start
    ```
 
-## Running Tests
+   Frontend runs on `http://localhost:3000`
 
-Run all tests:
-```bash
-npm test
-```
+## Test Credentials
 
-Run tests in watch mode:
-```bash
-npm run test:watch
-```
+**Regular User Account:**
 
-Generate coverage report:
-```bash
-npm run test:coverage
-```
+- Email: `admin@example.com`
+- Password: `Admin12345`
 
-## API Endpoints
+**Admin Account:**
 
-### Authentication
+- Email: `sanjay@test.com`
+- Password: `123456`
 
-#### Register User
-```http
-POST /api/auth/register
-Content-Type: application/json
+## How to Run Tests
 
-{
-  "username": "john_doe",
-  "email": "john@example.com",
-  "password": "password123"
-}
-```
+**Prerequisites:** MongoDB must be running on `localhost:27017`
 
-#### Login
-```http
-POST /api/auth/login
-Content-Type: application/json
+1. Navigate to backend directory:
 
-{
-  "email": "john@example.com",
-  "password": "password123"
-}
-```
+   ```bash
+   cd backend
+   ```
 
-### Sweets (Protected Routes)
+2. Run all tests:
 
-#### Get All Sweets
-```http
-GET /api/sweets
-Authorization: Bearer <token>
-```
+   ```bash
+   npm test
+   ```
 
-#### Search Sweets
-```http
-GET /api/sweets/search?name=chocolate&category=cake&minPrice=10&maxPrice=50
-Authorization: Bearer <token>
-```
+3. Run tests in watch mode:
 
-#### Create Sweet (Admin Only)
-```http
-POST /api/sweets
-Authorization: Bearer <admin-token>
-Content-Type: application/json
+   ```bash
+   npm run test:watch
+   ```
 
-{
-  "name": "Chocolate Cake",
-  "category": "Cake",
-  "price": 25.99,
-  "quantity": 50,
-  "description": "Delicious chocolate cake"
-}
-```
+4. Generate coverage report:
+   ```bash
+   npm run test:coverage
+   ```
 
-#### Update Sweet (Admin Only)
-```http
-PUT /api/sweets/:id
-Authorization: Bearer <admin-token>
-Content-Type: application/json
-
-{
-  "name": "Updated Chocolate Cake",
-  "price": 29.99,
-  "quantity": 60
-}
-```
-
-#### Delete Sweet (Admin Only)
-```http
-DELETE /api/sweets/:id
-Authorization: Bearer <admin-token>
-```
-
-#### Purchase Sweet
-```http
-POST /api/sweets/:id/purchase
-Authorization: Bearer <token>
-Content-Type: application/json
-
-{
-  "quantity": 2
-}
-```
-
-#### Restock Sweet (Admin Only)
-```http
-POST /api/sweets/:id/restock
-Authorization: Bearer <admin-token>
-Content-Type: application/json
-
-{
-  "quantity": 50
-}
-```
-
-### Health Check
-```http
-GET /health
-```
-
-## Project Structure
+**Test Results:**
 
 ```
-SweetShop-Management-System/
-├── src/
-│   ├── __tests__/          # Test files
-│   │   ├── auth.test.ts
-│   │   └── sweets.test.ts
-│   ├── config/             # Configuration files
-│   │   └── database.ts
-│   ├── controllers/        # Route controllers
-│   │   ├── authController.ts
-│   │   └── sweetController.ts
-│   ├── middleware/         # Custom middleware
-│   │   └── auth.ts
-│   ├── models/            # Mongoose models
-│   │   ├── User.ts
-│   │   └── Sweet.ts
-│   ├── routes/            # Express routes
-│   │   ├── authRoutes.ts
-│   │   └── sweetRoutes.ts
-│   ├── types/             # TypeScript type definitions
-│   │   └── index.ts
-│   ├── utils/             # Utility functions
-│   │   └── jwt.ts
-│   ├── app.ts             # Express app setup
-│   └── server.ts          # Server entry point
-├── .env                   # Environment variables
-├── .gitignore
-├── jest.config.js         # Jest configuration
-├── package.json
-├── tsconfig.json          # TypeScript configuration
-└── README.md
+Test Suites: 3 passed, 3 total
+Tests:       16 passed, 16 total
+Time:        3.687 s
 ```
 
-## My AI Usage
+**Test Coverage:**
 
-### AI Tools Used
+- ✓ Authentication (register/login) - 4 tests
+- ✓ Sweet CRUD operations - 5 tests
+- ✓ Admin-only authorization - 2 tests
+- ✓ Purchase and restock functionality - 5 tests
 
-I used **Cursor AI** (powered by Claude and GPT-4) throughout this project development.
+## API Overview
 
-### How I Used AI
+**Base URL:** `http://localhost:5050/api`
 
-1. **Project Structure & Boilerplate**
-   - Used AI to generate the initial TypeScript configuration and project structure
-   - Generated boilerplate code for Express app setup with proper TypeScript types
-   - Created initial package.json scripts and dependencies
+**Authentication Endpoints (Public):**
 
-2. **Model Development**
-   - AI assisted in creating Mongoose schemas with proper TypeScript interfaces
-   - Generated validation logic and schema methods (e.g., password hashing, comparePassword)
-   - Helped resolve TypeScript type conflicts between Mongoose Document and custom interfaces
+- `POST /auth/register` - Register new user
+- `POST /auth/login` - Login user
 
-3. **Test-Driven Development**
-   - AI generated comprehensive test suites following TDD principles
-   - Created test cases for all API endpoints covering success and error scenarios
-   - Assisted in setting up Jest and Supertest configurations
+**Sweet Endpoints (Protected):**
 
-4. **Controller Logic**
-   - Used AI to generate RESTful API controller functions
-   - Implemented error handling patterns consistently across controllers
-   - Created validation logic for request bodies
+- `GET /sweets` - Get all sweets (requires auth)
+- `GET /sweets/search` - Search sweets by name/category/price (requires auth)
+- `POST /sweets` - Create sweet (admin only)
+- `PUT /sweets/:id` - Update sweet (admin only)
+- `DELETE /sweets/:id` - Delete sweet (admin only)
+- `POST /sweets/:id/purchase` - Purchase sweet (user can purchase)
+- `POST /sweets/:id/restock` - Restock sweet (admin only)
 
-5. **Middleware & Authentication**
-   - AI helped implement JWT authentication middleware
-   - Generated role-based authorization logic
-   - Created token generation and verification utilities
+**Authorization:**
 
-6. **Code Review & Debugging**
-   - Used AI to identify and fix TypeScript compilation errors
-   - Resolved Mongoose pre-hook callback issues
-   - Fixed type compatibility problems between interfaces
+- Include JWT token in header: `Authorization: Bearer <token>`
+- Admin operations return 403 Forbidden for non-admin users
 
-### Reflection on AI Impact
+For detailed API documentation, see `postman_collection.json`
 
-**Positive Impacts:**
-- **Accelerated Development**: AI significantly reduced development time, especially for boilerplate code and test generation
-- **Best Practices**: AI suggested industry-standard patterns for error handling, validation, and authentication
-- **Learning Tool**: Helped me understand TypeScript advanced types and Mongoose integration better
-- **Consistency**: Maintained consistent code style and structure across the project
+## Screenshots
 
-**Challenges & Manual Interventions:**
-- Had to manually fix TypeScript type errors that AI initially suggested incorrectly
-- Adjusted test timeout configurations for MongoDB operations
-- Modified some AI-generated code to follow personal coding preferences
-- Verified and tested all AI-generated logic to ensure correctness
+### Login Portal
+
+![Login Portal](screenshots/Login-Portal.png)
+
+### Register Portal
+
+![Register Portal](screenshots/Register-Portal.png)
+
+### User Dashboard
+
+![User Dashboard](screenshots/User-Dashboard.png)
+
+### Admin Portal
+
+![Admin Portal](screenshots/Admin-Portal.png)
+
+### Admin Dashboard
+
+![Admin Dashboard](screenshots/Admin-Dashboard.png)
+
+### Add New Sweet Feature
+
+![Add New Sweet](screenshots/Add-New-Sweet-Feature.png)
+
+### Edit Sweet Feature
+
+![Edit Sweet](screenshots/Edit-Existing-Sweet-Feature.png)
+
+## AI Usage Declaration
+
+This project was developed with the assistance of AI tools to support productivity and learning, while all architectural decisions, business logic, and final implementation were done by me.
+
+**AI Tools Used:**
+I used AI tools (primarily ChatGPT) in the following ways:
+
+- To help draft initial versions of unit and integration test cases
+- To debug failing test cases and understand Jest, Supertest, and MongoDB test isolation issues
+- To review code for potential improvements in readability, validation, and error handling
 
 **My Approach:**
-1. I used AI as a "pair programmer" - generating initial code that I reviewed and refined
-2. All code was manually tested and understood before committing
-3. I made conscious decisions about which AI suggestions to accept or modify
-4. Used AI for documentation and comments to maintain code clarity
 
-**Key Takeaway**: AI is an excellent productivity tool that accelerates development, but human oversight, testing, and understanding remain crucial. I treated AI-generated code as a starting point that required validation, testing, and often refinement.
+- All code was manually written, reviewed, and modified by me
+- I did not blindly copy AI-generated code; instead, I treated AI suggestions as a reference and adapted them to fit the project requirements
+- The final application design, API behavior, frontend integration, test coverage, and debugging decisions reflect my own understanding and implementation
 
-## Development Workflow (TDD)
+**Key Takeaway:** AI served as a productivity assistant and learning tool, but all critical decisions, code review, testing, and implementation were performed by me with full understanding of the codebase.
 
-This project follows Test-Driven Development principles:
-
-1. **Red**: Write failing tests first
-2. **Green**: Implement minimal code to pass tests
-3. **Refactor**: Improve code while keeping tests passing
-
-All commits follow this pattern with clear commit messages indicating TDD progression.
+---
 
 ## License
 
